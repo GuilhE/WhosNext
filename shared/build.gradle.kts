@@ -20,7 +20,7 @@ kotlin {
             implementation(libs.kotlinx.serialization)
             implementation(libs.multiplatform.settings)
             api(libs.multiplatform.viewmodel)
-            implementation(libs.koin.core)
+            api(libs.koin.core)
             implementation(libs.kermit)
         }
         androidMain.dependencies { implementation(libs.koin.android) }

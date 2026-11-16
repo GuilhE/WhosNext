@@ -9,7 +9,6 @@ plugins {
 ComposeUiViewController {
     iosAppName = "WhosNext"
     targetName = "WhosNext"
-    experimentalSpmExport = true
 }
 
 kotlin {
