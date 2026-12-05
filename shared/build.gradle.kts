@@ -1,8 +1,12 @@
+@file:OptIn(ExperimentalSwiftExportDsl::class)
+
+import org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl
+
 plugins {
     id("buildlogic.plugins.kmp.library")
     alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.google.ksp)
-    alias(libs.plugins.nativecoroutines)
+    alias(libs.plugins.composeuiviewcontroller)
 }
 
 @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
@@ -10,8 +14,14 @@ kotlin {
     android { namespace = "com.whosnext.shared" }
     jvm()
     wasmJs { browser() }
-    listOf(iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->
-        iosTarget.binaries.framework { baseName = "WhosNextShared" }
+    iosArm64()
+    iosSimulatorArm64()
+
+    export {
+        swift {
+            moduleName = "WhosNextShared"
+            rootPackage = "com.whosnext.app"
+        }
     }
 
     sourceSets {
@@ -19,10 +29,15 @@ kotlin {
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization)
             implementation(libs.multiplatform.settings)
-            api(libs.multiplatform.viewmodel)
+            implementation(libs.multiplatform.viewmodel)
             api(libs.koin.core)
             implementation(libs.kermit)
         }
-        androidMain.dependencies { implementation(libs.koin.android) }
+        androidMain.dependencies {
+            api(libs.multiplatform.viewmodel)
+            implementation(libs.koin.android)
+        }
+        jvmMain.dependencies { api(libs.multiplatform.viewmodel) }
+        wasmJsMain.dependencies { api(libs.multiplatform.viewmodel) }
     }
 }

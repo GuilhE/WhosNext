@@ -1,5 +1,5 @@
 import SwiftUI
-import WhosNextComposables
+import WhosNextUI
 import WhosNextShared
 
 struct Timer: View {
@@ -61,7 +61,7 @@ struct Timer: View {
             }
             .onEnded { _ in
                 if uiState.isSettingTimer {
-                    onSetTime(UtilsKt.minutesToSeconds(time: minutes) + seconds)
+                    onSetTime(minutesToSeconds(time: minutes) + seconds)
                 }
             }
     }
@@ -120,7 +120,7 @@ struct Timer: View {
         ZStack {
             Color.black.opacity(0.85)
             HStack(alignment: /*@START_MENU_TOKEN@*/ .center/*@END_MENU_TOKEN@*/) {
-                Text(UtilsKt.padTime(time: minutes))
+                Text(padTime(time: minutes))
                     .font(Font.custom(FontResources.whosNext, size: 57))
                     .foregroundColor(Color.white)
                     .opacity(isDraggingLeft ? 1 : 0.5)
@@ -128,7 +128,7 @@ struct Timer: View {
                 Text(":")
                     .font(Font.custom(FontResources.whosNext, size: 57))
                     .foregroundColor(Color.white)
-                Text(UtilsKt.padTime(time: seconds))
+                Text(padTime(time: seconds))
                     .font(Font.custom(FontResources.whosNext, size: 57))
                     .foregroundColor(Color.white)
                     .opacity(isDraggingLeft ? 0.5 : 1)

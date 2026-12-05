@@ -1,11 +1,10 @@
-import KMPObservableViewModelSwiftUI
 import SwiftUI
-import WhosNextComposables
+import WhosNextUI
 import WhosNextShared
 
-private let COUNTDOWN_STEP_ANIMATION_DURATION: Double = .init(UtilsKt.COUNTDOWN_STEP_ANIMATION_DURATION) / 1000
-private let STOP_ANIMATION_DURATION: Double = .init(UtilsKt.STOP_ANIMATION_DURATION) / 1000
-private let RESTART_ANIMATION_DURATION: Double = .init(UtilsKt.RESTART_ANIMATION_DURATION) / 1000
+private let COUNTDOWN_STEP_ANIMATION_DURATION: Double = .init(WhosNextUI.COUNTDOWN_STEP_ANIMATION_DURATION) / 1000
+private let STOP_ANIMATION_DURATION: Double = .init(WhosNextUI.STOP_ANIMATION_DURATION) / 1000
+private let RESTART_ANIMATION_DURATION: Double = .init(WhosNextUI.RESTART_ANIMATION_DURATION) / 1000
 
 struct TimerScreenInSwift: View {
     let onClose: () -> Void
@@ -14,7 +13,7 @@ struct TimerScreenInSwift: View {
     private let stopAnimation = EasingFunctions.linearOutSlowInEasing(duration: STOP_ANIMATION_DURATION)
     private let restartAnimation = EasingFunctions.linearOutSlowInEasing(duration: RESTART_ANIMATION_DURATION)
 
-    @StateViewModel private var viewModel = ViewModels().timerViewModel()
+    @StateObject private var viewModel = TimerViewModelWrapper(delegate: KmpInstancesProvider.shared.timerViewModel())
 
     var body: some View {
         if viewModel.uiState.isRestarting {
@@ -35,6 +34,7 @@ struct TimerScreenInSwift: View {
             onSetTime: { time in viewModel.setTime(seconds: time) }
         ).onAppear {
             print("Swift\tobject \(Unmanaged.passUnretained(viewModel).toOpaque())")
+            viewModel.startObserving()
         }
     }
 }

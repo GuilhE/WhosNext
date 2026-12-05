@@ -20,12 +20,11 @@
 		5CBA46932B9366F50035F948 /* whosnext_light_italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5CBA46912B9366F50035F948 /* whosnext_light_italic.ttf */; };
 		5CBA46942B9366F50035F948 /* timesup.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 5CBA46922B9366F50035F948 /* timesup.mp3 */; };
 		5CBA46962B93674C0035F948 /* helvetica_neue_light.otf in Resources */ = {isa = PBXBuildFile; fileRef = 5CBA46952B93674C0035F948 /* helvetica_neue_light.otf */; };
-		5CBEE1E12C398A09003DC5D7 /* KMPObservableViewModelCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5CBEE1E02C398A09003DC5D7 /* KMPObservableViewModelCore */; };
-		5CBEE1E32C398A09003DC5D7 /* KMPObservableViewModelSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 5CBEE1E22C398A09003DC5D7 /* KMPObservableViewModelSwiftUI */; };
 		5CCA1E942B9009DB00538774 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5CCA1E932B9009DB00538774 /* Assets.xcassets */; };
-		5CCA1E992B900B6300538774 /* KMPViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCA1E982B900B6300538774 /* KMPViewModel.swift */; };
+		5CCA1E992B900B6300538774 /* TimerViewModelWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCA1E982B900B6300538774 /* TimerViewModelWrapper.swift */; };
 		5CCA1EA32B900C0600538774 /* CircularProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCA1EA22B900C0600538774 /* CircularProgress.swift */; };
 		5CCA1EA52B900C1F00538774 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCA1EA42B900C1F00538774 /* Utils.swift */; };
+		5CCA1F012FA0000100538774 /* KotlinTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCA1F022FA0000100538774 /* KotlinTypes.swift */; };
 		5CF183EA2FD0968800D0414C /* Representables in Frameworks */ = {isa = PBXBuildFile; productRef = 4D0817998A8D1F0C9BE55622 /* Representables */; };
 /* End PBXBuildFile section */
 
@@ -44,9 +43,10 @@
 		5CBA46922B9366F50035F948 /* timesup.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = timesup.mp3; sourceTree = "<group>"; };
 		5CBA46952B93674C0035F948 /* helvetica_neue_light.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = helvetica_neue_light.otf; sourceTree = "<group>"; };
 		5CCA1E932B9009DB00538774 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		5CCA1E982B900B6300538774 /* KMPViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KMPViewModel.swift; sourceTree = "<group>"; };
+		5CCA1E982B900B6300538774 /* TimerViewModelWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewModelWrapper.swift; sourceTree = "<group>"; };
 		5CCA1EA22B900C0600538774 /* CircularProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CircularProgress.swift; sourceTree = "<group>"; };
 		5CCA1EA42B900C1F00538774 /* Utils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
+		5CCA1F022FA0000100538774 /* KotlinTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KotlinTypes.swift; sourceTree = "<group>"; };
 		7555FF7B242A565900829871 /* WhosNext.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WhosNext.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7555FF8C242A565B00829871 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AB3632DC29227652001CCB65 /* Config.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
@@ -58,8 +58,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				5CF183EA2FD0968800D0414C /* Representables in Frameworks */,
-				5CBEE1E12C398A09003DC5D7 /* KMPObservableViewModelCore in Frameworks */,
-				5CBEE1E32C398A09003DC5D7 /* KMPObservableViewModelSwiftUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -108,7 +106,8 @@
 			isa = PBXGroup;
 			children = (
 				5CCA1EA42B900C1F00538774 /* Utils.swift */,
-				5CCA1E982B900B6300538774 /* KMPViewModel.swift */,
+				5CCA1F022FA0000100538774 /* KotlinTypes.swift */,
+				5CCA1E982B900B6300538774 /* TimerViewModelWrapper.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -171,7 +170,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7555FFA5242A565B00829871 /* Build configuration list for PBXNativeTarget "WhosNext" */;
 			buildPhases = (
-				F36B1CEA2AD836FC00CB74D5 /* Compile Kotlin Framework */,
+				F36B1CEA2AD836FC00CB74D5 /* Export Kotlin Swift Package */,
 				7555FF77242A565900829871 /* Sources */,
 				B92378962B6B1156000C7307 /* Frameworks */,
 				7555FF79242A565900829871 /* Resources */,
@@ -182,8 +181,6 @@
 			);
 			name = WhosNext;
 			packageProductDependencies = (
-				5CBEE1E02C398A09003DC5D7 /* KMPObservableViewModelCore */,
-				5CBEE1E22C398A09003DC5D7 /* KMPObservableViewModelSwiftUI */,
 				4D0817998A8D1F0C9BE55622 /* Representables */,
 			);
 			productName = iosApp;
@@ -216,7 +213,6 @@
 			);
 			mainGroup = 7555FF72242A565900829871;
 			packageReferences = (
-				5CBEE1DF2C398A09003DC5D7 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */,
 				EDD38360016D82D377C9E692 /* XCLocalSwiftPackageReference "Representables" */,
 			);
 			productRefGroup = 7555FF7C242A565900829871 /* Products */;
@@ -244,7 +240,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		F36B1CEA2AD836FC00CB74D5 /* Compile Kotlin Framework */ = {
+		F36B1CEA2AD836FC00CB74D5 /* Export Kotlin Swift Package */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -254,14 +250,14 @@
 			);
 			inputPaths = (
 			);
-			name = "Compile Kotlin Framework";
+			name = "Export Kotlin Swift Package";
 			outputFileListPaths = (
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n./gradlew :shared-ui:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "cd \"$SRCROOT/..\"\n./gradlew exportFrameworkForXcode\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -275,9 +271,10 @@
 				5C5B527D2B90C97900CE74C8 /* CenterProgress.swift in Sources */,
 				5C29475B2B9244B3002C015A /* Timer.swift in Sources */,
 				5C281C8E2B9162A8001F7788 /* MainScreen.swift in Sources */,
-				5CCA1E992B900B6300538774 /* KMPViewModel.swift in Sources */,
+				5CCA1E992B900B6300538774 /* TimerViewModelWrapper.swift in Sources */,
 				5C281C8B2B9162A8001F7788 /* TimerScreenInCompose.swift in Sources */,
 				5CCA1EA52B900C1F00538774 /* Utils.swift in Sources */,
+				5CCA1F012FA0000100538774 /* KotlinTypes.swift in Sources */,
 				5C281C8D2B9162A8001F7788 /* TimerScreenInSwift.swift in Sources */,
 				5CCA1EA32B900C0600538774 /* CircularProgress.swift in Sources */,
 				2152FB042600AC8F00CF470E /* WhosNextApp.swift in Sources */,
@@ -418,10 +415,6 @@
 				DEVELOPMENT_ASSET_PATHS = "\"WhosNext/Preview Content\"";
 				DEVELOPMENT_TEAM = K9L9Z6A2RK;
 				ENABLE_PREVIEWS = YES;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-					"$(SRCROOT)/../shared-ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-				);
 				INFOPLIST_FILE = WhosNext/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = WhosNext;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
@@ -453,10 +446,6 @@
 				DEVELOPMENT_ASSET_PATHS = "\"WhosNext/Preview Content\"";
 				DEVELOPMENT_TEAM = K9L9Z6A2RK;
 				ENABLE_PREVIEWS = YES;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-					"$(SRCROOT)/../shared-ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-				);
 				INFOPLIST_FILE = WhosNext/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = WhosNext;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
@@ -508,32 +497,11 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		5CBEE1DF2C398A09003DC5D7 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/rickclephas/KMP-ObservableViewModel.git";
-			requirement = {
-				kind = exactVersion;
-				version = 1.0.4;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
 /* Begin XCSwiftPackageProductDependency section */
 		4D0817998A8D1F0C9BE55622 /* Representables */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = EDD38360016D82D377C9E692 /* XCLocalSwiftPackageReference "Representables" */;
 			productName = Representables;
-		};
-		5CBEE1E02C398A09003DC5D7 /* KMPObservableViewModelCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 5CBEE1DF2C398A09003DC5D7 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */;
-			productName = KMPObservableViewModelCore;
-		};
-		5CBEE1E22C398A09003DC5D7 /* KMPObservableViewModelSwiftUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 5CBEE1DF2C398A09003DC5D7 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */;
-			productName = KMPObservableViewModelSwiftUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

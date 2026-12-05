@@ -27,7 +27,8 @@ internal class TimerStateMachine(
         val initialState = snapshot?.state ?: TimerState.State.SettingTimer
         initialState(initialState).apply {
             logInitState(initialState)
-            onRestored(initialState)
+            // The cached ui state is only valid together with a cached FSM snapshot; otherwise it is stale (e.g. after a reset).
+            if (snapshot != null) onRestored(initialState)
         }
 
         state<TimerState.State.Idle> {

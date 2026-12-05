@@ -1,21 +1,24 @@
 package com.whosnext.app.viewmodel
 
-import com.rickclephas.kmp.nativecoroutines.NativeCoroutinesState
 import com.rickclephas.kmp.observableviewmodel.MutableStateFlow
-import com.rickclephas.kmp.observableviewmodel.ViewModel
 import com.rickclephas.kmp.observableviewmodel.coroutineScope
 import com.whosnext.app.fsm.TimerState
 import com.whosnext.app.fsm.TimerStateMachine
+import com.whosnext.app.viewmodel.core.KMPObservableViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.experimental.ExperimentalObjCRefinement
+import kotlin.native.HiddenFromObjC
 
 /**
  * @param stateRestoreEnabled if true (default) will enable Ui State and FSM State restoration
  */
-class TimerViewModel(stateRestoreEnabled: Boolean = true) : ViewModel() {
+@OptIn(ExperimentalObjCRefinement::class)
+@HiddenFromObjC
+class TimerViewModel(stateRestoreEnabled: Boolean = true) : KMPObservableViewModel(), TimerViewModelProtocol {
 
     private val _uiState = MutableStateFlow(viewModelScope, TimerUiState().settingTimer())
     private val savedStateContainer: TimerSavedStateContainer? =
@@ -47,11 +50,7 @@ class TimerViewModel(stateRestoreEnabled: Boolean = true) : ViewModel() {
         }
     )
 
-    /**
-     * [TimerUiState] flow to observe ui state changes
-     */
-    @NativeCoroutinesState
-    val uiState: StateFlow<TimerUiState> = _uiState.asStateFlow()
+    override val uiState: StateFlow<TimerUiState> = _uiState.asStateFlow()
 
     init {
         if (!stateRestoreEnabled) {
@@ -125,7 +124,7 @@ class TimerViewModel(stateRestoreEnabled: Boolean = true) : ViewModel() {
     /**
      * Sends [TimerState.Event.OnSetTimer] event to FSM
      */
-    fun settingTime() {
+    override fun settingTime() {
         stateMachine.transitionOn(TimerState.Event.OnSetTimer)
     }
 
@@ -133,35 +132,35 @@ class TimerViewModel(stateRestoreEnabled: Boolean = true) : ViewModel() {
      * Sends [TimerState.Event.OnTimerSet] event to FSM
      * @param seconds
      */
-    fun setTime(seconds: Int) {
+    override fun setTime(seconds: Int) {
         stateMachine.transitionOn(TimerState.Event.OnTimerSet(seconds))
     }
 
     /**
      * Sends [TimerState.Event.OnStart] event to FSM
      */
-    fun start() {
+    override fun start() {
         stateMachine.transitionOn(TimerState.Event.OnStart)
     }
 
     /**
      * Sends [TimerState.Event.OnPause] event to FSM
      */
-    fun pause() {
+    override fun pause() {
         stateMachine.transitionOn(TimerState.Event.OnPause)
     }
 
     /**
      * Sends [TimerState.Event.OnStop] event to FSM
      */
-    fun stop() {
+    override fun stop() {
         stateMachine.transitionOn(TimerState.Event.OnStop)
     }
 
     /**
      * Sends [TimerState.Event.OnReset] event to FSM
      */
-    fun reset() {
+    override fun reset() {
         stateMachine.transitionOn(TimerState.Event.OnReset)
     }
 

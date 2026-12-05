@@ -20,7 +20,11 @@ class KMPAndroidLibraryConventionPlugin : Plugin<Project> {
             .getByType(KotlinMultiplatformAndroidLibraryTarget::class.java)
         androidLibrary.apply {
             val catalog = extensions.getByType<VersionCatalogsExtension>().named("libs")
-            compileSdk = catalog.findVersion("androidCompileSdk").get().toString().toInt()
+            compileSdk {
+                version = release(catalog.findVersion("androidCompileSdk").get().toString().toInt()) {
+                    minorApiLevel = catalog.findVersion("androidCompileSdkMinor").get().toString().toInt()
+                }
+            }
             minSdk = catalog.findVersion("androidMinSdk").get().toString().toInt()
             compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
             lint {

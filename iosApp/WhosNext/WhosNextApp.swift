@@ -4,7 +4,7 @@ import WhosNextShared
 @main
 struct WhosNextApp: App {
     init() {
-        DependencyInjection().doInitKoin { _ in }
+        KmpInstancesProvider.shared.initKoin()
     }
 
     var body: some Scene {

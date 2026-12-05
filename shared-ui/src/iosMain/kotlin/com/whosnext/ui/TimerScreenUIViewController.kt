@@ -2,6 +2,7 @@ package com.whosnext.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -9,20 +10,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.github.guilhe.kmp.composeuiviewcontroller.ComposeUIViewController
-import com.whosnext.app.DependencyInjection
-import com.whosnext.app.ViewModels
+import com.whosnext.app.KmpInstancesProvider
 import com.whosnext.ui.screens.TimerScreen
-import org.koin.core.error.KoinApplicationAlreadyStartedException
 
 @ComposeUIViewController
 @Composable
 internal fun TimerScreenInCompose() {
     val viewModel = remember {
-        try {
-            DependencyInjection.initKoin()
-        } catch (_: KoinApplicationAlreadyStartedException) {
-        }
-        ViewModels.timerViewModel()
+        KmpInstancesProvider.initKoin()
+        KmpInstancesProvider.timerViewModel()
+    }
+    DisposableEffect(viewModel) {
+        onDispose { viewModel.dispose() }
     }
 
     with(viewModel.uiState.collectAsState().value) {

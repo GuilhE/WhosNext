@@ -23,6 +23,7 @@ kotlin {
                 implementation(projects.shared)
                 implementation(projects.sharedUi)
                 implementation(libs.bundles.jetbrains.compose)
+                implementation(libs.kermit)
             }
         }
     }

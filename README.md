@@ -47,7 +47,10 @@ Supports: `jvm` (android and desktop), `native` (iOS) and `wasm` (web)
 #### iosApp
 
 - Uses SwiftUI and Compose Multiplatform
- 
+- Kotlin is exposed to Swift through [Swift Export](https://kotlinlang.org/docs/native-swift-export.html) as a local Swift package (`shared-ui/SwiftPackage/<Debug|Release>`, git-ignored)
+
+The shared `WhosNext` scheme runs `./gradlew exportFrameworkForXcode` as a pre-action (Debug/Release from `KOTLIN_FRAMEWORK_BUILD_TYPE`), so building from Xcode or Android Studio is enough, even on a fresh clone. The Xcode build phase also runs it and copies the Compose resources into the app bundle. When building with `xcodebuild` (CLI/CI), Swift package resolution happens before any pre-action, so run `./gradlew exportFrameworkForXcode` first. If Xcode reports missing Kotlin modules after switching branches or versions, clear DerivedData.
+
 To run it open `iosApp/WhosNext.xcodeproj` in Xcode and run standard configuration or use [KMP plugin](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform) for Android Studio and choose `WhosNext` in `run configurations`.
 
 #### desktopApp

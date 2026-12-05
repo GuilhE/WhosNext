@@ -1,4 +1,6 @@
-@file:OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+@file:OptIn(ExperimentalSwiftExportDsl::class, org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+
+import org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl
 
 plugins {
     id("buildlogic.plugins.kmp.library")
@@ -21,13 +23,20 @@ kotlin {
     }
 
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
-        target.binaries.framework { baseName = "WhosNextComposables" }
         target.compilerOptions { freeCompilerArgs.add("-Xbinary=bundleId=com.whosnext.ui") }
+    }
+
+    export {
+        swift {
+            moduleName = "WhosNextUI"
+            rootPackage = "com.whosnext.ui"
+            swiftPackageIntegration()
+        }
     }
 
     sourceSets {
         commonMain.dependencies { implementation(libs.bundles.jetbrains.compose) }
         androidMain.dependencies { implementation(libs.jetbrains.compose.ui.tooling) }
-        iosMain.dependencies { implementation(projects.shared) }
+        iosMain.dependencies { api(projects.shared) }
     }
 }

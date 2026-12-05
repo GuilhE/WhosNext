@@ -28,7 +28,6 @@ class AndroidAppConventionPlugin : Plugin<Project> {
 
     private fun ApplicationExtension.addKotlinAndroidConfigurations(libs: VersionCatalog) {
         apply {
-            compileSdk = libs.findVersion("androidCompileSdk").get().toString().toInt()
             defaultConfig {
                 targetSdk = libs.findVersion("androidTargetSdk").get().toString().toInt()
                 minSdk = libs.findVersion("androidMinSdk").get().toString().toInt()
@@ -40,6 +39,12 @@ class AndroidAppConventionPlugin : Plugin<Project> {
                         "clearPackageData" to "true"
                     )
                 )
+            }
+
+            compileSdk {
+                version = release(libs.findVersion("androidCompileSdk").get().toString().toInt()) {
+                    minorApiLevel = libs.findVersion("androidCompileSdkMinor").get().toString().toInt()
+                }
             }
 
             buildFeatures {

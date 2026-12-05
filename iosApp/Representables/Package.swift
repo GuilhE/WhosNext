@@ -11,16 +11,18 @@ let package = Package(
     products: [
         .library(name: "Representables", targets: ["Representables"])
     ],
+    dependencies: [
+        .package(path: "../../shared-ui/SwiftPackage/Debug")
+    ],
     targets: [
         .target(
             name: "Representables",
-            path: "Sources/Representables",
-            swiftSettings: [
-                .unsafeFlags(["-F", "../../shared-ui/build/xcode-frameworks/current"])
+            dependencies: [
+                // SwiftPM identifies a local path dependency by its directory's last path component
+                // (e.g. "Debug"), not by the name declared in its own manifest.
+                .product(name: "WhosNextUILibrary", package: "Debug")
             ],
-            linkerSettings: [
-                .unsafeFlags(["-F", "../../shared-ui/build/xcode-frameworks/current", "-framework", "WhosNextComposables"])
-            ]
+            path: "Sources/Representables"
         )
     ]
 )

@@ -1,22 +1,24 @@
 package com.whosnext.app
 
-import co.touchlab.kermit.Logger
 import com.whosnext.app.viewmodel.TimerViewModel
-import kotlinx.cinterop.objcPtr
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.get
+import com.whosnext.app.viewmodel.TimerViewModelProtocol
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
+import org.koin.mp.KoinPlatform
 
 actual fun platformModule() = module {
     factory { TimerViewModel() }
     factory(named("NoStateRestore")) { TimerViewModel(false) }
 }
 
-@Suppress("unused")
-object ViewModels : KoinComponent {
-    fun timerViewModel() = get<TimerViewModel>().also {
-        Logger.d("Kotlin\tobject ${it.objcPtr()}")
+object KmpInstancesProvider {
+    fun initKoin() {
+        if (KoinPlatform.getKoinOrNull() == null) {
+            DependencyInjection.initKoin()
+        }
     }
-    fun timerViewModelWithoutStateRestore() = get<TimerViewModel>(named("NoStateRestore"))
+
+    fun timerViewModel(): TimerViewModelProtocol = KoinPlatform.getKoin().get<TimerViewModel>()
+
+    fun timerViewModelWithoutStateRestore(): TimerViewModelProtocol = KoinPlatform.getKoin().get<TimerViewModel>(named("NoStateRestore"))
 }
