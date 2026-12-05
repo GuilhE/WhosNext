@@ -30,14 +30,21 @@ kotlin {
             implementation(libs.kotlinx.serialization)
             implementation(libs.multiplatform.settings)
             implementation(libs.multiplatform.viewmodel)
-            api(libs.koin.core)
+            implementation(libs.koin.core)
             implementation(libs.kermit)
         }
         androidMain.dependencies {
             api(libs.multiplatform.viewmodel)
+            api(libs.koin.core)
             implementation(libs.koin.android)
         }
-        jvmMain.dependencies { api(libs.multiplatform.viewmodel) }
-        wasmJsMain.dependencies { api(libs.multiplatform.viewmodel) }
+        jvmMain.dependencies {
+            api(libs.multiplatform.viewmodel)
+            api(libs.koin.core)
+        }
+        wasmJsMain.dependencies {
+            api(libs.multiplatform.viewmodel)
+            api(libs.koin.core)
+        }
     }
 }

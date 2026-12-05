@@ -4,9 +4,13 @@ import org.koin.core.context.startKoin
 import org.koin.core.module.Module
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.module
+import kotlin.experimental.ExperimentalObjCRefinement
+import kotlin.native.HiddenFromObjC
 
-expect fun platformModule(): Module
+internal expect fun platformModule(): Module
 
+@OptIn(ExperimentalObjCRefinement::class)
+@HiddenFromObjC
 @Suppress("unused")
 object DependencyInjection {
     fun initKoin(appDeclaration: KoinAppDeclaration = {}) {

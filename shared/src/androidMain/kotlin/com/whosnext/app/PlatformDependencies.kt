@@ -6,6 +6,6 @@ import com.russhwolf.settings.SharedPreferencesSettings
 
 lateinit var sharedPrefsForPlatformDependencies: SharedPreferences
 
-actual class PlatformDependencies actual constructor() {
+internal actual class PlatformDependencies actual constructor() {
     actual fun getSettings(): Settings = SharedPreferencesSettings(sharedPrefsForPlatformDependencies)
 }

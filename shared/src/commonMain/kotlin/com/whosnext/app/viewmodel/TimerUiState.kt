@@ -1,7 +1,9 @@
 package com.whosnext.app.viewmodel
 
 import kotlinx.serialization.Serializable
+import kotlin.experimental.ExperimentalObjCRefinement
 import kotlin.math.roundToInt
+import kotlin.native.HiddenFromObjC
 
 /**
  * @param value in seconds
@@ -40,4 +42,8 @@ data class TimerUiState(
     fun isStopped(): Boolean = !isCountingDown && progress == 0f
 
     fun elapsedLabel(): String = timeToLabel((value - elapsed).roundToInt())
+
+    @OptIn(ExperimentalObjCRefinement::class)
+    @HiddenFromObjC
+    companion object
 }

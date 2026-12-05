@@ -6,7 +6,7 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import org.koin.mp.KoinPlatform
 
-actual fun platformModule() = module {
+internal actual fun platformModule() = module {
     factory { TimerViewModel() }
     factory(named("NoStateRestore")) { TimerViewModel(false) }
 }
